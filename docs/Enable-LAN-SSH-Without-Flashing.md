@@ -4,19 +4,19 @@ Tested on ZX7981PM firmware `9.9.3-20261026-120712` with LuCI available. The rou
 
 ## 1. Connect and open LuCI
 
-Connect the PC to the PM over LAN or its Wi-Fi. Use a trusted local network because Telnet sends credentials in plaintext. In this example the PM address is `192.168.16.1`. Substitute your router's LAN address if different.
+Connect the PC to the PM over LAN or its Wi-Fi. Use a trusted local network because Telnet sends credentials in plaintext. The factory default LAN address is `192.168.88.1`. If you changed it, use your configured address in every step. The tested unit used the custom address `192.168.16.1`.
 
-Open [LuCI on the PM](http://192.168.16.1/cgi-bin/luci/) and sign in with your router credentials. Go to **System → Startup**. Find **telnet** and click **Start**. This is a temporary step.
+Open [LuCI on the PM](http://192.168.88.1/cgi-bin/luci/) and sign in with your router credentials. Go to **System → Startup**. Find **telnet** and click **Start**. This is a temporary step.
 
 ## 2. Enable and start Dropbear
 
 In Windows PowerShell, confirm port 23 is reachable:
 
 ```powershell
-Test-NetConnection 192.168.16.1 -Port 23
+Test-NetConnection 192.168.88.1 -Port 23
 ```
 
-Open PuTTY, set **Connection type** to **Telnet**, enter `192.168.16.1` and port `23`, and click **Open**. If Windows Telnet Client is already installed, you can use `telnet 192.168.16.1 23` instead. Log in with the router's existing root credentials.
+Open PuTTY, set **Connection type** to **Telnet**, enter `192.168.88.1` and port `23`, and click **Open**. If Windows Telnet Client is already installed, you can use `telnet 192.168.88.1 23` instead. Log in with the router's existing root credentials.
 
 In the router shell, check the Dropbear configuration:
 
@@ -40,8 +40,8 @@ If `uci show dropbear` reports a different section or port, verify it before pro
 In a separate PowerShell window, run:
 
 ```powershell
-Test-NetConnection 192.168.16.1 -Port 22
-ssh root@192.168.16.1
+Test-NetConnection 192.168.88.1 -Port 22
+ssh root@192.168.88.1
 ```
 
 Verify the SSH host fingerprint if prompted. If SSH reports a changed host key, verify it on the router before updating your PC's saved key. Once logged in, run:
@@ -66,8 +66,8 @@ From the **verified SSH session**, run:
 You can also use **Stop** and **Disable** for **telnet** in **LuCI → System → Startup**. On the PC, confirm Telnet is closed and SSH is still reachable:
 
 ```powershell
-Test-NetConnection 192.168.16.1 -Port 23
-Test-NetConnection 192.168.16.1 -Port 22
+Test-NetConnection 192.168.88.1 -Port 23
+Test-NetConnection 192.168.88.1 -Port 22
 ```
 
 For port 23, expect `TcpTestSucceeded : False`. For port 22, expect `True`. After your next normal reboot, repeat both checks to confirm the boot settings.
