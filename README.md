@@ -1,6 +1,19 @@
 # 5G_CPE_ZX7981PM
 
-ZX7981PM 5G CPE firmware and Quectel RG501Q-EU modem profile notes for India.
+Firmware, setup guides, and modem profile notes for the **ZX7981PM 5G CPE**, tested in India.
+
+## Router and modem
+
+| Item | Details |
+| --- | --- |
+| Router model | **ZX7981PM** |
+| Router platform | MediaTek MT7981, ARMv8 |
+| Router firmware | 9.9.3, based on OpenWrt 21.02-SNAPSHOT |
+| Cellular modem | **Quectel RG501Q-EU** |
+| Tested modem firmware | `RG501QEUAAR12A11M4G_04.301.04.301` |
+| Carrier profile | Commercial-Reliance MBN for the RG501Q-EU in India |
+
+The sysupgrade images in this repository are for the **ZX7981PM**. The modem firmware revision and MBN profile are separate from the router firmware version.
 
 ## Latest firmware
 
